@@ -239,7 +239,7 @@ useEffect(() => {
     return (
       <main className="min-h-screen flex items-center justify-center bg-white px-5 py-8">
         <div className="w-full max-w-sm text-center">
-          <h1 className="text-4xl font-bold">WashuBlog</h1>
+          <h1 className="text-4xl font-bold">Pon!</h1>
           <p className="mt-3 text-gray-500">今日を写真で残そう。</p>
           {!supabase && <p className="mt-4 text-sm text-red-600">Supabaseの環境変数が設定されていません。.env.localを確認してください。</p>}
           <form onSubmit={handleAuth} className="mt-10 text-left">
@@ -261,7 +261,7 @@ useEffect(() => {
     <main className="min-h-screen bg-gray-50 px-5 py-8">
       <div className="mx-auto max-w-md">
         <div className="flex items-start justify-between gap-4">
-          <div><h1 className="text-3xl font-bold">WashuBlog</h1><p className="mt-2 text-gray-500">こんにちは、{username || "ユーザー"}さん！</p></div>
+          <div><h1 className="text-3xl font-bold">Pon!</h1><p className="mt-2 text-gray-500">こんにちは、{username || "ユーザー"}さん！</p></div>
           <button onClick={handleLogout} className="shrink-0 rounded-lg border border-gray-300 bg-white px-3 py-2 text-sm">ログアウト</button>
         </div>
         <div className="mt-8 rounded-2xl bg-white p-6 shadow">
