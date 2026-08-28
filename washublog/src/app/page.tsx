@@ -238,6 +238,8 @@ useEffect(() => {
   if (!user) {
     return (
       <main className="min-h-screen flex items-center justify-center bg-white px-5 py-8">
+        style={{ colorScheme: "light" }}
+>
         <div className="w-full max-w-sm text-center">
           <h1 className="text-4xl font-bold">Pon!</h1>
           <p className="mt-3 text-gray-500">今日を写真で残そう。</p>
@@ -259,6 +261,8 @@ useEffect(() => {
 
   return (
     <main className="min-h-screen bg-gray-50 px-5 py-8">
+      style={{ colorScheme: "light" }}
+>
       <div className="mx-auto max-w-md">
         <div className="flex items-start justify-between gap-4">
           <div><h1 className="text-3xl font-bold">Pon!</h1><p className="mt-2 text-gray-500">こんにちは、{username || "ユーザー"}さん！</p></div>
@@ -303,5 +307,107 @@ useEffect(() => {
 )}
 </div>
 </main>
-);
+  return (
+    <>
+      <main className="min-h-screen bg-gray-50 px-5 py-8">
+        <div className="mx-auto max-w-md">
+          <div className="flex items-start justify-between gap-4">
+            <div>
+              <h1 className="text-3xl font-bold">Pon!</h1>
+              <p className="mt-2 text-gray-500">
+                こんにちは、{username || "ユーザー"}さん！
+              </p>
+            </div>
+
+            <button
+              onClick={handleLogout}
+              className="shrink-0 rounded-lg border border-gray-300 bg-white px-3 py-2 text-sm text-black"
+            >
+              ログアウト
+            </button>
+          </div>
+
+          <div className="mt-8 rounded-2xl bg-white p-6 shadow">
+            <h2 className="text-xl font-bold text-black">今日の写真</h2>
+
+            <form onSubmit={handleUpload} className="mt-5">
+              <input
+                required
+                name="photo"
+                type="file"
+                accept="image/*"
+                className="block w-full text-sm text-gray-500 file:mr-3 file:rounded-lg file:border-0 file:bg-black file:px-4 file:py-3 file:font-bold file:text-white"
+              />
+
+              <button
+                disabled={isSubmitting}
+                className="mt-4 w-full rounded-xl bg-black py-4 font-bold text-white disabled:opacity-50"
+              >
+                {isSubmitting ? "投稿中..." : "写真を投稿する"}
+              </button>
+            </form>
+
+            {error && (
+              <p className="mt-3 text-sm text-red-600">{error}</p>
+            )}
+          </div>
+
+          {photos.length > 0 && (
+            <section className="mt-8">
+              <h2 className="text-xl font-bold text-black">みんなの投稿</h2>
+
+              <div className="mb-2 text-lg font-bold">
+                {photos.map((photo) => (
+                  <article
+                    key={photo.id}
+                    className="mb-6 overflow-hidden rounded-xl border bg-white"
+                  >
+                    <div className="p-4">
+                      <p className="mb-2 text-lg font-bold text-black">
+                        {photo.username}
+                      </p>
+
+                      <img
+                        src={photo.image_url}
+                        alt="投稿した写真"
+                        width={600}
+                        height={600}
+                        className="w-full rounded-xl"
+                      />
+                    </div>
+                  </article>
+                ))}
+              </div>
+            </section>
+          )}
+        </div>
+      </main>
+
+      <style jsx global>{`
+        :root {
+          color-scheme: light;
+        }
+
+        html,
+        body {
+          background: #ffffff;
+          color: #111111;
+        }
+
+        input,
+        button {
+          color-scheme: light;
+        }
+
+        input {
+          background-color: #ffffff;
+          color: #111111;
+        }
+
+        input::placeholder {
+          color: #9ca3af;
+        }
+      `}</style>
+    </>
+  );
 }
